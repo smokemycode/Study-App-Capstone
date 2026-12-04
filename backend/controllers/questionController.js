@@ -2,6 +2,9 @@
 import mongoose from 'mongoose';
 import Question from '../models/Question.js';
 
+// The steps a question climbs as you get it right
+const STATUS_STEPS = ['New', 'Learning', 'Mastered'];
+
 // Checks a question's fields. Returns an error message, or '' if all good
 function checkQuestion({ prompt, choices, answer }) {
     if (!prompt || !prompt.trim()) return 'Question prompt is required';
@@ -77,4 +80,21 @@ export async function deleteQuestion(req, res) {
     if (!question) return;
     await question.deleteOne();
     res.json({ message: 'Question deleted', id: question._id });
+}
+
+// POST /api/modules/:moduleId/questions/:questionId/answer  body: { "choice": "..." }
+export async function answerQuestion(req, res) {
+    const question = await findQuestion(req, res);
+    if (!question) return;
+    const { choice } = req.body;
+    if (!question.choices.includes(choice)) {
+        return res.status(400).json({ message: 'Pick one of the choices' });
+    }
+    const correct = choice === question.answer;
+    const step = STATUS_STEPS.indexOf(question.status);
+    const lastStep = STATUS_STEPS.length - 1;
+    const newStep = correct ? Math.min(step + 1, lastStep) : Math.max(step - 1, 0);
+    question.status = STATUS_STEPS[newStep];
+    await question.save();
+    res.json({ correct, answer: question.answer, status: question.status });
 }
