@@ -41,7 +41,7 @@ export async function login(req, res) {
 		return res.status(400).json({ message: "Email and password are required" });
 	}
 	const user = await User.findOne({ email: email.toLowerCase() }).select(
-		"password",
+		"+password",
 	);
 	if (!user || !(await user.isCorrectPassword(password))) {
 		return res.status(401).json({ message: "Wrong email or password" });
@@ -56,4 +56,9 @@ export async function login(req, res) {
 			streak: user.streak,
 		},
 	});
+}
+
+// GET /api/auth/me (protected): who is signed in
+export async function getMe(req, res) {
+	res.json({ user: req.user });
 }
