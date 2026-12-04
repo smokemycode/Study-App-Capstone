@@ -1,0 +1,6 @@
+// Makes a signed login token for the user
+import jwt from 'jsonwebtoken';
+
+export function generateToken(userId) {
+    return jwt.sign({ id: userId}, process.env.JWT_SECRET, { expiresIn: '7d' });
+}
