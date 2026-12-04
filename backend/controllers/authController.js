@@ -22,16 +22,38 @@ export async function register(req, res) {
 			.json({ message: "An account with this email already exists" });
 	}
 	const user = await User.create({ name, email, password });
-	res
-		.status(201)
-		.json({
-			token: generateToken(user._id),
-			user: {
-				_id: user._id,
-				name: user.name,
-				email: user.email,
-				xp: user.xp,
-				streak: user.streak,
-			},
-		});
+	res.status(201).json({
+		token: generateToken(user._id),
+		user: {
+			_id: user._id,
+			name: user.name,
+			email: user.email,
+			xp: user.xp,
+			streak: user.streak,
+		},
+	});
+}
+
+// POST /api/auth/login
+export async function login(req, res) {
+	const { email, password } = req.body;
+	if (!email || !password) {
+		return res.status(400).json({ message: "Email and password are required" });
+	}
+	const user = await User.findOne({ email: email.toLowerCase() }).select(
+		"password",
+	);
+	if (!user || !(await user.isCorrectPassword(password))) {
+		return res.status(401).json({ message: "Wrong email or password" });
+	}
+	res.json({
+		token: generateToken(user._id),
+		user: {
+			_id: user._id,
+			name: user.name,
+			email: user.email,
+			xp: user.xp,
+			streak: user.streak,
+		},
+	});
 }
