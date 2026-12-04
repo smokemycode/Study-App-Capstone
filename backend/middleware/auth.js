@@ -5,7 +5,7 @@ import User from "../models/User.js";
 export async function requireAuth(req, res, next) {
     const header = req.headers.authorization || '';
     const [scheme, token] = header.split(' ');
-    if (scheme !== 'Bearer' || token) {
+    if (scheme !== 'Bearer' || !token) {
         return res.status(401).json({ message: 'Not signed in' });
     }
     try {
