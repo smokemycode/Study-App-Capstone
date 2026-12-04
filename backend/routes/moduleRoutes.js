@@ -3,6 +3,7 @@ import { Router } from 'express';
 import { getModules, createModule, getModule, updateModule, deleteModule } from '../controllers/moduleController.js';
 import { requireAuth } from '../middleware/auth.js';
 import { loadOwnedModule } from '../middleware/loadModule.js';
+import questionRoutes from './questionRoutes.js';
 
 const router = Router();
 
@@ -13,5 +14,8 @@ router.post('/', createModule);
 router.get('/:id', loadOwnedModule, getModule);
 router.put('/:id', loadOwnedModule, updateModule);
 router.delete('/:id', loadOwnedModule, deleteModule);
+
+// Questions live inside a module: /api/modules/:moduleId/questions
+router.use('/:moduleId/questions', loadOwnedModule, questionRoutes);
 
 export default router;
