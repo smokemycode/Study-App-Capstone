@@ -1,4 +1,5 @@
 // Question logic: practice questions inside one of the user's modules
+import mongoose from 'mongoose';
 import Question from '../models/Question.js';
 
 // Checks a question's fields. Returns an error message, or '' if all good
@@ -8,6 +9,20 @@ function checkQuestion({ prompt, choices, answer }) {
     if (choices.some((c) => !c || !String(c).trim())) return 'Choices cannot be empty';
     if (!choices.includes(answer)) return 'The answer must be one of the choices';
     return '';
+}
+
+// Finds one question inside this module. Sends a 404 and returns null if it isn't there
+async function findQuestion(req, res) {
+    const { questionId } = req.params;
+    if (!mongoose.isValidObjectId(questionId)) {
+        res.status(404).json({ message: 'Question not found' });
+        return null;
+    }
+    const question = await Question.findOne({ _id: questionId, module: req.module._id });
+    if (!question) {
+        res.status(404).json({ message: 'Question not found' });
+    }
+    return question;
 }
 
 // GET /api/modules/:moduleId/questions: every question in this module, oldest first
@@ -33,4 +48,33 @@ export async function createQuestion(req, res) {
         source: 'manual',
     });
     res.status(201).json(created);
+}
+
+// PUT /api/modules/:moduleId/questions/:questionId: edit a question
+export async function updateQuestion(req, res) {
+    const question = await findQuestion(req, res);
+    if (!question) return;
+    const { topic, prompt, choices, answer } = req.body;
+    // Start from what's saved, then swap in whatever was sent
+    const updated = {
+        topic: topic ?? question.topic,
+        prompt: prompt ?? question.prompt,
+        choices: choices ?? question.choices,
+        answer: answer ?? question.answer,
+    };
+    const problem = checkQuestion(updated);
+    if (problem) {
+        return res.status(400).json({ message: problem });
+    }
+    question.set(updated);
+    const saved = await question.save();
+    res.json(saved);
+}
+
+// DELETE /api/modules/:moduleId/questions/:questionId: delete a question
+export async function deleteQuestion(req, res) {
+    const question = await findQuestion(req, res);
+    if (!question) return;
+    await question.deleteOne();
+    res.json({ message: 'Question deleted', id: question._id });
 }
