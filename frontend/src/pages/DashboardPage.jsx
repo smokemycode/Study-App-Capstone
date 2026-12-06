@@ -18,6 +18,7 @@ export default function DashboardPage() {
 
       <section className='dashboard-modules'>
         <h2>My Modules</h2>
+        <Link to='/modules/new' className='add-module'>+ Add a module</Link>
 
         {loading && <p className='loading'>Loading your modules...</p>}
 

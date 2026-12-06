@@ -5,6 +5,7 @@ import RegisterPage from './pages/RegisterPage.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
+import AddModulePage from './pages/AddModulePage.jsx';
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
       <Route path="/register" element={<RegisterPage />} />
       <Route element={<ProtectedRoute />}>
         <Route path='/dashboard' element={<DashboardPage />} />
+        <Route path='/modules/new' element={<AddModulePage />} />
       </Route>
       <Route path='*' element={<NotFoundPage />} />
     </Routes>
