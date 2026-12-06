@@ -9,7 +9,7 @@ import Alert from '../components/Alert.jsx';
 export default function ModuleDetailPage() {
   const { moduleId } = useParams();
   const navigate = useNavigate();
-  const { data: module, setDate: setModule, loading, error, reload } = useApi(`/api/modules/${moduleId}`);
+  const { data: module, setData: setModule, loading, error, reload } = useApi(`/api/modules/${moduleId}`);
   const [editing, setEditing]= useState(false);
   const [deleteError, setDeleteError] = useState('');
 
