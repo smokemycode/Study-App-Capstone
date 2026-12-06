@@ -6,6 +6,7 @@ import DashboardPage from './pages/DashboardPage.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import AddModulePage from './pages/AddModulePage.jsx';
+import ModuleDetailPage from './pages/ModuleDetailPage.jsx';
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
       <Route element={<ProtectedRoute />}>
         <Route path='/dashboard' element={<DashboardPage />} />
         <Route path='/modules/new' element={<AddModulePage />} />
+        <Route path='/modules/:moduleId' element={<ModuleDetailPage />} />
       </Route>
       <Route path='*' element={<NotFoundPage />} />
     </Routes>
