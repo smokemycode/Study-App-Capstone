@@ -13,7 +13,7 @@ export function AuthProvider({ children }) {
       return;
     }
     apiFetch('/api/auth/me')
-      .then((data) => setuser(data.user))
+      .then((data) => setUser(data.user))
       .catch(() => clearToken())
       .finally(() => setLoading(false));
   }, []);

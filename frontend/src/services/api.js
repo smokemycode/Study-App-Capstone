@@ -16,7 +16,7 @@ export function clearToken() {
   sessionStorage.removeItem(TOKEN_KEY);
 }
 
-export async function apiFetch(path, options = []) {
+export async function apiFetch(path, options = {}) {
   const headers = { ...options.headers };
   const token = getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
