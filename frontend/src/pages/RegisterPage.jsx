@@ -33,7 +33,7 @@ export default function RegisterPage() {
         <Alert>{error}</Alert>
         <TextField label='Name' name='name' value={values.name} onChange={handleChange} required />
         <TextField label='Email' name='email' type='email' value={values.email} onChange={handleChange} required />
-        <TextField label='Password' name='password' type='password' value={values.password} minlength={8} onChange={handleChange} required />
+        <TextField label='Password' name='password' type='password' value={values.password} onChange={handleChange} required minlength={8} />
         <button type='submit' disabled={submitting}>
           {submitting ? 'Creating account...' : 'Create account'}
         </button>

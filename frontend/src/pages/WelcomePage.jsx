@@ -1,16 +1,18 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.js';
 import { useForm } from '../hooks/useForm.js';
 import TextField from '../components/TextField.jsx';
 import Alert from '../components/Alert.jsx';
 
 export default function WelcomePage() {
-  const { login } = useAuth();
+  const { user, login } = useAuth();
   const navigate = useNavigate();
   const { values, handleChange } = useForm({ email: '', password: '', remember: true });
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+
+  if (user) return <Navigate to='/dashboard' replace />
 
   async function handleSubmit(e) {
     e.preventDefault();
