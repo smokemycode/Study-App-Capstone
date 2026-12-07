@@ -15,8 +15,8 @@ MongoDB Atlas, Express 5, React with Vite, Node.js. Auth uses JWT tokens and bcr
 
 1. Clone the repo and install both halves:
    ```bash
-   git clone https://github.com/smokemycode/Study-App-Capstone.git
-   cd Study-App-Capstone
+   git clone https://github.com/smokemycode/StudyForge-Capstone.git
+   cd StudyForge-Capstone
    cd backend && npm install
    cd ../frontend && npm install
    ```
