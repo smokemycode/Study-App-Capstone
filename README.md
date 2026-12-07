@@ -5,7 +5,7 @@ A MERN app where bootcamp students add course modules, study with guides and pra
 ## Live links
 
 - API: https://study-app-api-ob9c.onrender.com (free plan, so the first request can take about a minute while it wakes up)
-- App: coming soon
+- App: https://studyforge-az47.onrender.com/
 
 ## Tech
 
