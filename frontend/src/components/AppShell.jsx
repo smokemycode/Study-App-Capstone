@@ -12,7 +12,7 @@ function tabName(pathname) {
   if (pathname === '/progress') return 'progress.md';
   if (pathname === '/modules/new') return 'new-module.md';
   if (pathname.endsWith('/quiz')) return 'quiz.jsx';
-  if (pathname.startWith('/modules/')) return 'module.md';
+  if (pathname.startsWith('/modules/')) return 'module.md';
   return '404.md';
 }
 

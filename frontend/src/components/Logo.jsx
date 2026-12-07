@@ -2,7 +2,7 @@
 import logo from '../assets/logo.png';
 import emblem from '../assets/emblem.png';
 
-export default function logo({ size = 'small' }) {
+export default function Logo({ size = 'small' }) {
   if ( size === 'large' ) {
     return <img className='logo-large' src={logo} alt='StudyForge' />;
   }
