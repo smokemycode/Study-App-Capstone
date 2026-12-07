@@ -6,6 +6,7 @@ import { useApi } from "../hooks/useApi.js";
 import ModuleForm from "../components/ModuleForm.jsx";
 import Alert from "../components/Alert.jsx";
 import QuestionForm from "../components/QuestionForm.jsx";
+import QuestionItem from "../components/QuestionItem.jsx";
 
 export default function ModuleDetailPage() {
   const { moduleId } = useParams();
@@ -29,6 +30,20 @@ export default function ModuleDetailPage() {
       body: values,
     });
     questionsReq.setData([...questions, created]);
+  }
+
+  async function handleUpdateQuestion(questionId, values) {
+    const saved = await apiFetch(`/api/modules/${moduleId}/questions/${questionId}`, {
+      method: "PUT",
+      body: values,
+    });
+    questionsReq.setData(
+      questions.map((q) => (q._id === questionId ? saved : q)));
+  }
+
+  async function handleDeleteQuestion(questionId) {
+    await apiFetch(`/api/modules/${moduleId}/questions/${questionId}`, { method: 'DELETE' });
+    questionsReq.setData(questions.filter((q) => q._id !== questionId));
   }
 
   async function handleUpdate(values) {
@@ -128,10 +143,7 @@ export default function ModuleDetailPage() {
 
           <ol className='question-list'>
             {questions.map((q) => (
-              <li key={q._id}>
-                <p>{q.prompt}</p>
-                <p className='question-meta'>{q.status}{q.topic && ` · ${q.topic}`}</p>
-              </li>
+              <QuestionItem key={q._id} question={q} onUpdate={handleUpdateQuestion} onDelete={handleDeleteQuestion} />
             ))}
           </ol>
       </section>
