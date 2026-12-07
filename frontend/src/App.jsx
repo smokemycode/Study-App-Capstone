@@ -8,6 +8,7 @@ import NotFoundPage from './pages/NotFoundPage.jsx';
 import AddModulePage from './pages/AddModulePage.jsx';
 import ModuleDetailPage from './pages/ModuleDetailPage.jsx';
 import QuizPage from './pages/QuizPage.jsx';
+import ProgressPage from './pages/ProgressPage.jsx';
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
         <Route path='/modules/new' element={<AddModulePage />} />
         <Route path='/modules/:moduleId' element={<ModuleDetailPage />} />
         <Route path='/modules/:moduleId/quiz' element={<QuizPage />} />
+        <Route path='/progress' element={<ProgressPage />} />
       </Route>
       <Route path='*' element={<NotFoundPage />} />
     </Routes>

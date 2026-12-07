@@ -1,0 +1,85 @@
+// /progress: how many questions are New, Learning and Mastered
+import { Link } from 'react-router-dom';
+import { useApi } from '../hooks/useApi.js';
+import Alert from '../components/Alert.jsx';
+
+const STATUSES = ['New', 'Learning', 'Mastered'];
+
+// Percent of questions mastered, as a whole number
+function masteredPercent(counts) {
+  if (counts.total === 0) return 0;
+  return Math.round((counts.Mastered / counts.total) * 100);
+}
+
+// One row of New / Learning / Mastered counts
+function StatusCounts({ counts }) {
+  return (
+    <ul className='status-counts'>
+      {STATUSES.map((s) => (
+        <li key={s} className={`status status-${s.toLowerCase()}`}>
+          <span className='status-number'>{counts[s]}</span> {s}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default function ProgressPage() {
+  const { data, loading, error, reload } = useApi('/api/progress');
+
+  if (loading) return <p className='loading'>Loading your progress...</p>;
+  if (error) {
+    return (
+      <main className='progress-page'>
+        <Alert>{error}</Alert>
+        <button type='button' onClick={reload}>Try again</button>
+      </main>
+    );
+  }
+
+  const { totals, modules } = data;
+
+  return (
+    <main className='progress-page'>
+      <Link to='/dashboard'>‹ Back to dashboard</Link>
+      <h1>My Progress</h1>
+
+      {totals.total === 0 ? (
+        <p className='empty'>No questions yet. Add some to a module, then take a quiz.</p>
+      ) : (
+        <>
+          <section className='progress-total'>
+            <p className='mastered-percent'>{masteredPercent(totals)}% mastered</p>
+            <progress value={totals.Mastered} max={totals.total} />
+            <StatusCounts counts={totals} />
+          </section>
+
+          {modules.map((m) => (
+            <section key={m.moduleId} className='progress-module'>
+              <h2><Link to={`/modules/${m.moduleId}`}>{m.title}</Link></h2>
+              <p>{masteredPercent(m)}% mastered · {m.total} questions</p>
+              <progress value={m.Mastered} max={m.total} />
+
+              <table className='topic-table'>
+                <thead>
+                  <tr>
+                    <th>Topic</th>
+                    {STATUSES.map((s) => <th key={s}>{s}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {Object.entries(m.topics).map(([topic, counts]) => (
+                    <tr key={topic}>
+                      <td>{topic}</td>
+                      {STATUSES.map((s) => <td key={s}>{counts[s]}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          ))}
+        </>
+      )}
+    </main>
+  );
+}

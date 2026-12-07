@@ -13,6 +13,8 @@ export default function DashboardPage() {
       <header className='dashboard-header'>
         <h1>StudyForge</h1>
         <p>Welcome back, {user?.name}</p>
+        <p>Keep up the good work!</p>
+        <Link to='/progress' className='progress-link'>My Progress</Link>
         <button type='button' onClick={logout}>Log out</button>
       </header>
 
