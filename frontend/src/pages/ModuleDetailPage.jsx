@@ -1,69 +1,140 @@
 // /modules/:moduleId: one module. Edit or delete it here
-import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
-import { apiFetch } from '../services/api.js';
-import { useApi } from '../hooks/useApi.js';
-import ModuleForm from '../components/ModuleForm.jsx';
-import Alert from '../components/Alert.jsx';
+import { useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { apiFetch } from "../services/api.js";
+import { useApi } from "../hooks/useApi.js";
+import ModuleForm from "../components/ModuleForm.jsx";
+import Alert from "../components/Alert.jsx";
+import QuestionForm from "../components/QuestionForm.jsx";
 
 export default function ModuleDetailPage() {
   const { moduleId } = useParams();
   const navigate = useNavigate();
-  const { data: module, setData: setModule, loading, error, reload } = useApi(`/api/modules/${moduleId}`);
-  const [editing, setEditing]= useState(false);
-  const [deleteError, setDeleteError] = useState('');
+  const {
+    data: module,
+    setData: setModule,
+    loading,
+    error,
+    reload,
+  } = useApi(`/api/modules/${moduleId}`);
+  const [editing, setEditing] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
+  const questionsReq = useApi(`/api/modules/${moduleId}/questions`);
+  const questions = questionsReq.data || [];
+  const [adding, setAdding] = useState(false);
+
+  async function handleAddQuestion(values) {
+    const created = await apiFetch(`/api/modules/${moduleId}/questions`, {
+      method: "POST",
+      body: values,
+    });
+    questionsReq.setData([...questions, created]);
+  }
 
   async function handleUpdate(values) {
-    const saved = await apiFetch(`/api/modules/${moduleId}`, { method: 'PUT', body: values });
+    const saved = await apiFetch(`/api/modules/${moduleId}`, {
+      method: "PUT",
+      body: values,
+    });
     setModule(saved);
     setEditing(false);
   }
 
   async function handleDelete() {
-    if (!window.confirm(`Delete '${module.title}' and all of its questions? This cannot be undone.`)) return;
+    if (
+      !window.confirm(
+        `Delete '${module.title}' and all of its questions? This cannot be undone.`,
+      )
+    )
+      return;
     try {
-      await apiFetch(`/api/modules/${moduleId}`, { method: 'DELETE' });
-      navigate('/dashboard');
+      await apiFetch(`/api/modules/${moduleId}`, { method: "DELETE" });
+      navigate("/dashboard");
     } catch (err) {
       setDeleteError(err.message);
     }
   }
 
-  if (loading) return <p className='loading'>Opening module...</p>;
+  if (loading) return <p className="loading">Opening module...</p>;
 
   if (error) {
     return (
-      <main className='module-page'>
+      <main className="module-page">
         <Alert>{error}</Alert>
-        <button type='button' onClick={reload}>Try again</button>
-        <Link to='/dashboard'>‹ Back to dashboard</Link>
+        <button type="button" onClick={reload}>
+          Try again
+        </button>
+        <Link to="/dashboard">‹ Back to dashboard</Link>
       </main>
     );
   }
 
   return (
-    <main className='module-page'>
-      <Link to='/dashboard'>‹ Back to dashboard</Link>
+    <main className="module-page split">
+      <section className="split-guide">
+        <Link to="/dashboard">‹ Back to dashboard</Link>
 
-      {editing ? (
-        <ModuleForm 
-          initialValues={module}
-          submitLabel='Save changes'
-          onSubmit={handleUpdate}
-          onCancel={() => setEditing(false)}
-        />
-      ) : (
-        <section className='module-info'>
-          <h1>{module.title}</h1>
-          {module.link && (
-            <p><a href={module.link} target='_blank' rel='noreferrer'>{module.link}</a></p>
+        {editing ? (
+          <ModuleForm
+            initialValues={module}
+            submitLabel="Save changes"
+            onSubmit={handleUpdate}
+            onCancel={() => setEditing(false)}
+          />
+        ) : (
+          <div className="module-info">
+            <h1>{module.title}</h1>
+            {module.link && (
+              <p>
+                <a href={module.link} target="_blank" rel="noreferrer">
+                  {module.link}
+                </a>
+              </p>
+            )}
+            {module.text && <p className="module-text">{module.text}</p>}
+            <button type="button" onClick={() => setEditing(true)}>
+              Edit
+            </button>
+            <button type="button" onClick={handleDelete}>
+              Delete
+            </button>
+            <Alert>{deleteError}</Alert>
+          </div>
+        )}
+      </section>
+
+      <section className='split-practice'>
+        <h2>Practice questions ({questions.length})</h2>
+        {!adding && <button type='button' onClick={() => setAdding(true)}>+ Add question</button>}
+
+        {adding && (
+          <QuestionForm
+            submitLabel='+ Add question'
+            onSubmit={handleAddQuestion}
+            onCancel={() => setAdding(false)}
+          />
+        )}
+
+          {questionsReq.loading && <p className='loading'>Loading questions...</p>}
+          {questionsReq.error && (
+            <div>
+              <Alert>{questionsReq.error}</Alert>
+              <button type='button' onClick={questionsReq.reload}>Try again</button>
+            </div>
           )}
-          {module.text && <p className='module-text'>{module.text}</p>}
-          <button type='button' onClick={() => setEditing(true)}>Edit</button>
-          <button type='button' onClick={handleDelete}>Delete</button>
-          <Alert>{deleteError}</Alert>
-        </section>
-      )}
+          {!questionsReq.loading && !questionsReq.error && questions.length === 0 && !adding && (
+            <p className='empty'>No questions yet. Add one to start practicing.</p>
+          )}
+
+          <ol className='question-list'>
+            {questions.map((q) => (
+              <li key={q._id}>
+                <p>{q.prompt}</p>
+                <p className='question-meta'>{q.status}{q.topic && ` · ${q.topic}`}</p>
+              </li>
+            ))}
+          </ol>
+      </section>
     </main>
   );
 }
