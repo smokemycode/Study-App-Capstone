@@ -1,12 +1,12 @@
 // /modules/:moduleId: one module. Edit or delete it here
-import { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
-import { apiFetch } from "../services/api.js";
-import { useApi } from "../hooks/useApi.js";
-import ModuleForm from "../components/ModuleForm.jsx";
-import Alert from "../components/Alert.jsx";
-import QuestionForm from "../components/QuestionForm.jsx";
-import QuestionItem from "../components/QuestionItem.jsx";
+import { useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { apiFetch } from '../services/api.js';
+import { useApi } from '../hooks/useApi.js';
+import ModuleForm from '../components/ModuleForm.jsx';
+import Alert from '../components/Alert.jsx';
+import QuestionForm from '../components/QuestionForm.jsx';
+import QuestionItem from '../components/QuestionItem.jsx';
 
 export default function ModuleDetailPage() {
   const { moduleId } = useParams();
@@ -19,14 +19,15 @@ export default function ModuleDetailPage() {
     reload,
   } = useApi(`/api/modules/${moduleId}`);
   const [editing, setEditing] = useState(false);
-  const [deleteError, setDeleteError] = useState("");
+  const [deleteError, setDeleteError] = useState('');
   const questionsReq = useApi(`/api/modules/${moduleId}/questions`);
   const questions = questionsReq.data || [];
   const [adding, setAdding] = useState(false);
+  const [pane, setPane] = useState('guide');
 
   async function handleAddQuestion(values) {
     const created = await apiFetch(`/api/modules/${moduleId}/questions`, {
-      method: "POST",
+      method: 'POST',
       body: values,
     });
     questionsReq.setData([...questions, created]);
@@ -36,7 +37,7 @@ export default function ModuleDetailPage() {
     const saved = await apiFetch(
       `/api/modules/${moduleId}/questions/${questionId}`,
       {
-        method: "PUT",
+        method: 'PUT',
         body: values,
       },
     );
@@ -47,14 +48,14 @@ export default function ModuleDetailPage() {
 
   async function handleDeleteQuestion(questionId) {
     await apiFetch(`/api/modules/${moduleId}/questions/${questionId}`, {
-      method: "DELETE",
+      method: 'DELETE',
     });
     questionsReq.setData(questions.filter((q) => q._id !== questionId));
   }
 
   async function handleUpdate(values) {
     const saved = await apiFetch(`/api/modules/${moduleId}`, {
-      method: "PUT",
+      method: 'PUT',
       body: values,
     });
     setModule(saved);
@@ -69,113 +70,142 @@ export default function ModuleDetailPage() {
     )
       return;
     try {
-      await apiFetch(`/api/modules/${moduleId}`, { method: "DELETE" });
-      navigate("/dashboard");
+      await apiFetch(`/api/modules/${moduleId}`, { method: 'DELETE' });
+      navigate('/dashboard');
     } catch (err) {
       setDeleteError(err.message);
     }
   }
 
-  if (loading) return <p className="loading">Opening module...</p>;
+  if (loading) return <p className='loading'>Opening module...</p>;
 
   if (error) {
     return (
-      <div className="module-page">
+      <div className='module-page'>
         <Alert>{error}</Alert>
-        <button type="button" onClick={reload}>
+        <button type='button' onClick={reload}>
           Try again
         </button>
-        <Link className='back-link' to="/dashboard">‹ Back to dashboard</Link>
+        <Link className='back-link' to='/dashboard'>
+          ‹ Back to dashboard
+        </Link>
       </div>
     );
   }
 
   return (
-    <div className="module-page split">
-      <section className="split-guide">
-        <Link className='back-link' to="/dashboard">‹ Back to dashboard</Link>
+    <div className='module-page'>
+      <Link className='back-link' to='/dashboard'>
+        ‹ Back to dashboard
+      </Link>
 
-        {editing ? (
-          <ModuleForm
-            initialValues={module}
-            submitLabel="Save changes"
-            onSubmit={handleUpdate}
-            onCancel={() => setEditing(false)}
-          />
-        ) : (
-          <div className="module-info">
-            <h1>{module.title}</h1>
-            {module.link && (
-              <p>
-                <a href={module.link} target="_blank" rel="noreferrer">
-                  {module.link}
-                </a>
-              </p>
-            )}
-            {module.text && <p className="module-text">{module.text}</p>}
-            <button className='btn-secondary' type="button" onClick={() => setEditing(true)}>
-              Edit
+      <div className='pane-tabs'>
+        <button
+          type='button'
+          className={pane === 'guide' ? 'active' : ''}
+          aria-pressed={pane === 'guide'}
+          onClick={() => setPane('guide')}>
+          Guide
+        </button>
+        <button
+          type='button'
+          className={pane === 'practice' ? 'active' : ''}
+          aria-pressed={pane === 'practice'}
+          onClick={() => setPane('practice')}>
+          Practice ({questions.length})
+        </button>
+      </div>
+
+      <div className={`split show-${pane}`}>
+        <section className='split-guide'>
+          {editing ? (
+            <ModuleForm
+              initialValues={module}
+              submitLabel='Save changes'
+              onSubmit={handleUpdate}
+              onCancel={() => setEditing(false)}
+            />
+          ) : (
+            <div className='module-info'>
+              <h1>{module.title}</h1>
+              {module.link && (
+                <p>
+                  <a href={module.link} target='_blank' rel='noreferrer'>
+                    {module.link}
+                  </a>
+                </p>
+              )}
+              {module.text && <p className='module-text'>{module.text}</p>}
+              <button
+                className='btn-secondary'
+                type='button'
+                onClick={() => setEditing(true)}>
+                Edit
+              </button>
+              <button
+                className='btn-danger'
+                type='button'
+                onClick={handleDelete}>
+                Delete
+              </button>
+              <Alert>{deleteError}</Alert>
+            </div>
+          )}
+        </section>
+
+        <section className='split-practice'>
+          <h2>Practice questions ({questions.length})</h2>
+          {questions.length > 0 && (
+            <Link className='start-quiz' to={`/modules/${moduleId}/quiz`}>
+              Start quiz
+            </Link>
+          )}
+          {!adding && (
+            <button type='button' onClick={() => setAdding(true)}>
+              + Add question
             </button>
-            <button className='btn-danger' type="button" onClick={handleDelete}>
-              Delete
-            </button>
-            <Alert>{deleteError}</Alert>
-          </div>
-        )}
-      </section>
-
-      <section className="split-practice">
-        <h2>Practice questions ({questions.length})</h2>
-        {questions.length > 0 && (
-          <Link className='start-quiz' to={`/modules/${moduleId}/quiz`}>
-            Start quiz
-          </Link>
-        )}
-        {!adding && (
-          <button type="button" onClick={() => setAdding(true)}>
-            + Add question
-          </button>
-        )}
-
-        {adding && (
-          <QuestionForm
-            submitLabel="+ Add question"
-            onSubmit={handleAddQuestion}
-            onCancel={() => setAdding(false)}
-          />
-        )}
-
-        {questionsReq.loading && (
-          <p className="loading">Loading questions...</p>
-        )}
-        {questionsReq.error && (
-          <div>
-            <Alert>{questionsReq.error}</Alert>
-            <button type="button" onClick={questionsReq.reload}>
-              Try again
-            </button>
-          </div>
-        )}
-        {!questionsReq.loading &&
-          !questionsReq.error &&
-          questions.length === 0 &&
-          !adding && (
-            <p className="empty">
-              No questions yet. Add one to start practicing.
-            </p>
           )}
 
-        <ol className="question-list">
-          {questions.map((q) => (
-            <QuestionItem
-              key={q._id}
-              question={q}
-              onUpdate={handleUpdateQuestion}
-              onDelete={handleDeleteQuestion}
+          {adding && (
+            <QuestionForm
+              submitLabel='+ Add question'
+              onSubmit={handleAddQuestion}
+              onCancel={() => setAdding(false)}
             />
-          ))}
-        </ol>
-      </section>
+          )}
+
+          {questionsReq.loading && (
+            <p className='loading'>Loading questions...</p>
+          )}
+          {questionsReq.error && (
+            <div>
+              <Alert>{questionsReq.error}</Alert>
+              <button type='button' onClick={questionsReq.reload}>
+                Try again
+              </button>
+            </div>
+          )}
+          {!questionsReq.loading &&
+            !questionsReq.error &&
+            questions.length === 0 &&
+            !adding && (
+              <p className='empty'>
+                No questions yet. Add one to start practicing.
+              </p>
+            )}
+
+          <ol className='question-list'>
+            {questions.map((q) => (
+              <QuestionItem
+                key={q._id}
+                question={q}
+                onUpdate={handleUpdateQuestion}
+                onDelete={handleDeleteQuestion}
+              />
+            ))}
+          </ol>
+        </section>
+      </div>
     </div>
   );
 }
