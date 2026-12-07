@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth.js";
 import { useApi } from "../hooks/useApi.js";
 import Alert from "../components/Alert.jsx";
+import Logo from "../components/Logo.jsx";
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -11,8 +12,9 @@ export default function DashboardPage() {
   return (
     <div className="dashboard">
       <header className="dashboard-header">
-        <div>
-          <p>Welcome back, {user?.name}</p>
+        <div className='dashboard-welcome'>
+          <Logo size='large' />
+          <h1 className='welcome-title'>Welcome back, {user?.name} !</h1>
           <p className="muted">Pick a module to study, or add a new one.</p>
         </div>
         <Link to="/progress" className="progress-link">

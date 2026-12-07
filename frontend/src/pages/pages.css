@@ -8,6 +8,14 @@
   gap: 12px;
 }
 .dashboard-header { margin-bottom: 28px; }
+.dashboard-welcome { text-align: center; }
+.dashboard-welcome .logo-large { width: 180px; margin: 0 auto 12px; }
+.welcome-title {
+  margin: 0 0 4px;
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 600;
+  line-height: 1.15;
+}
 .section-head { margin-bottom: 16px; }
 
 .add-module,
