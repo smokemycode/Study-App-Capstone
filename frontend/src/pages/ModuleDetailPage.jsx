@@ -80,20 +80,20 @@ export default function ModuleDetailPage() {
 
   if (error) {
     return (
-      <main className="module-page">
+      <div className="module-page">
         <Alert>{error}</Alert>
         <button type="button" onClick={reload}>
           Try again
         </button>
-        <Link to="/dashboard">‹ Back to dashboard</Link>
-      </main>
+        <Link className='back-link' to="/dashboard">‹ Back to dashboard</Link>
+      </div>
     );
   }
 
   return (
-    <main className="module-page split">
+    <div className="module-page split">
       <section className="split-guide">
-        <Link to="/dashboard">‹ Back to dashboard</Link>
+        <Link className='back-link' to="/dashboard">‹ Back to dashboard</Link>
 
         {editing ? (
           <ModuleForm
@@ -113,10 +113,10 @@ export default function ModuleDetailPage() {
               </p>
             )}
             {module.text && <p className="module-text">{module.text}</p>}
-            <button type="button" onClick={() => setEditing(true)}>
+            <button className='btn-secondary' type="button" onClick={() => setEditing(true)}>
               Edit
             </button>
-            <button type="button" onClick={handleDelete}>
+            <button className='btn-danger' type="button" onClick={handleDelete}>
               Delete
             </button>
             <Alert>{deleteError}</Alert>
@@ -176,6 +176,6 @@ export default function ModuleDetailPage() {
           ))}
         </ol>
       </section>
-    </main>
+    </div>
   );
 }

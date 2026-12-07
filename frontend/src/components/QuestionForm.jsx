@@ -97,7 +97,7 @@ export default function QuestionForm({
         {saving ? "Saving..." : submitLabel}
       </button>
       {onCancel && (
-        <button type="button" onClick={onCancel}>
+        <button className='btn-secondary' type="button" onClick={onCancel}>
           Cancel
         </button>
       )}

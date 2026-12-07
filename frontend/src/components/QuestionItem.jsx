@@ -40,8 +40,8 @@ export default function QuestionItem({ question, onUpdate, onDelete }) {
         ))}
       </ul>
       <p className='question-meta'>{question.status}{question.topic && ` · ${question.topic}`}</p>
-      <button type='button' onClick={() => setEditing(true)}>Edit</button>
-      <button type='button' onClick={handleDelete}>Delete</button>
+      <button className='btn-secondary' type='button' onClick={() => setEditing(true)}>Edit</button>
+      <button className='btn-danger' type='button' onClick={handleDelete}>Delete</button>
       <Alert>{error}</Alert>
     </li>
   );

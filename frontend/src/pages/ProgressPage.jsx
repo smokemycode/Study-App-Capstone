@@ -30,18 +30,18 @@ export default function ProgressPage() {
   if (loading) return <p className='loading'>Loading your progress...</p>;
   if (error) {
     return (
-      <main className='progress-page'>
+      <div className='progress-page'>
         <Alert>{error}</Alert>
         <button type='button' onClick={reload}>Try again</button>
-      </main>
+      </div>
     );
   }
 
   const { totals, modules } = data;
 
   return (
-    <main className='progress-page'>
-      <Link to='/dashboard'>‹ Back to dashboard</Link>
+    <div className='progress-page'>
+      <Link className='back-link'to='/dashboard'>‹ Back to dashboard</Link>
       <h1>My Progress</h1>
 
       {totals.total === 0 ? (
@@ -80,6 +80,6 @@ export default function ProgressPage() {
           ))}
         </>
       )}
-    </main>
+    </div>
   );
 }

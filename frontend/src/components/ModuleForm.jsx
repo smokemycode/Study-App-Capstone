@@ -42,7 +42,7 @@ export default function ModuleForm({ initialValues, submitLabel = 'Save module',
         {saving ? 'Saving...' : submitLabel}
       </button>
       {onCancel && (
-        <button type='button' onClick={onCancel} disabled={saving}>
+        <button className='btn-secondary' type='button' onClick={onCancel} disabled={saving}>
           Cancel
         </button>
       )}

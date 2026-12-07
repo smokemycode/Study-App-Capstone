@@ -23,31 +23,31 @@ export default function QuizPage() {
   if (loading) return <p className="loading">Loading quiz...</p>;
   if (error) {
     return (
-      <main className="quiz-page">
+      <div className="quiz-page">
         <Alert>{error}</Alert>
         <button type="button" onClick={reload}>
           Try again
         </button>
-      </main>
+      </div>
     );
   }
 
-  const backLink = <Link to={`/modules/${moduleId}`}>‹ Back to module</Link>;
+  const backLink = <Link className='back-link' to={`/modules/${moduleId}`}>‹ Back to module</Link>;
 
   if (questions.length === 0) {
     return (
-      <main className="quiz-page">
+      <div className="quiz-page">
         {backLink}
         <p className="empty">
           This module has no questions yet. Add some first.
         </p>
-      </main>
+      </div>
     );
   }
 
   if (index >= questions.length) {
     return (
-      <main className="quiz-page">
+      <div className="quiz-page">
         {backLink}
         <h1>Quiz done!</h1>
         <p className="quiz-score">
@@ -56,7 +56,7 @@ export default function QuizPage() {
         <button type="button" onClick={restart}>
           Quiz again
         </button>
-      </main>
+      </div>
     );
   }
 
@@ -103,7 +103,7 @@ export default function QuizPage() {
   }
 
   return (
-    <main className="quiz-page">
+    <div className="quiz-page">
       {backLink}
       <p className="quiz-progress">
         Question {index + 1} of {questions.length}
@@ -138,6 +138,6 @@ export default function QuizPage() {
           </button>
         </div>
       )}
-    </main>
+    </div>
   );
 }
