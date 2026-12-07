@@ -126,6 +126,11 @@ export default function ModuleDetailPage() {
 
 			<section className="split-practice">
 				<h2>Practice questions ({questions.length})</h2>
+        {questions.length > 0 && (
+          <Link className='start-quiz' to={`/modules/${moduleId}/quiz`}>
+            Start quiz
+          </Link>
+        )}
 				{!adding && (
 					<button type="button" onClick={() => setAdding(true)}>
 						+ Add question

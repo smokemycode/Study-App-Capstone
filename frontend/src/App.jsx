@@ -7,6 +7,7 @@ import ProtectedRoute from './components/ProtectedRoute.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import AddModulePage from './pages/AddModulePage.jsx';
 import ModuleDetailPage from './pages/ModuleDetailPage.jsx';
+import QuizPage from './pages/QuizPage.jsx';
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
         <Route path='/dashboard' element={<DashboardPage />} />
         <Route path='/modules/new' element={<AddModulePage />} />
         <Route path='/modules/:moduleId' element={<ModuleDetailPage />} />
+        <Route path='/modules/:moduleId/quiz' element={<QuizPage />} />
       </Route>
       <Route path='*' element={<NotFoundPage />} />
     </Routes>
