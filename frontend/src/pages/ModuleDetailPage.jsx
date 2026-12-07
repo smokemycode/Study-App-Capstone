@@ -9,173 +9,173 @@ import QuestionForm from "../components/QuestionForm.jsx";
 import QuestionItem from "../components/QuestionItem.jsx";
 
 export default function ModuleDetailPage() {
-	const { moduleId } = useParams();
-	const navigate = useNavigate();
-	const {
-		data: module,
-		setData: setModule,
-		loading,
-		error,
-		reload,
-	} = useApi(`/api/modules/${moduleId}`);
-	const [editing, setEditing] = useState(false);
-	const [deleteError, setDeleteError] = useState("");
-	const questionsReq = useApi(`/api/modules/${moduleId}/questions`);
-	const questions = questionsReq.data || [];
-	const [adding, setAdding] = useState(false);
+  const { moduleId } = useParams();
+  const navigate = useNavigate();
+  const {
+    data: module,
+    setData: setModule,
+    loading,
+    error,
+    reload,
+  } = useApi(`/api/modules/${moduleId}`);
+  const [editing, setEditing] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
+  const questionsReq = useApi(`/api/modules/${moduleId}/questions`);
+  const questions = questionsReq.data || [];
+  const [adding, setAdding] = useState(false);
 
-	async function handleAddQuestion(values) {
-		const created = await apiFetch(`/api/modules/${moduleId}/questions`, {
-			method: "POST",
-			body: values,
-		});
-		questionsReq.setData([...questions, created]);
-	}
+  async function handleAddQuestion(values) {
+    const created = await apiFetch(`/api/modules/${moduleId}/questions`, {
+      method: "POST",
+      body: values,
+    });
+    questionsReq.setData([...questions, created]);
+  }
 
-	async function handleUpdateQuestion(questionId, values) {
-		const saved = await apiFetch(
-			`/api/modules/${moduleId}/questions/${questionId}`,
-			{
-				method: "PUT",
-				body: values,
-			},
-		);
-		questionsReq.setData(
-			questions.map((q) => (q._id === questionId ? saved : q)),
-		);
-	}
+  async function handleUpdateQuestion(questionId, values) {
+    const saved = await apiFetch(
+      `/api/modules/${moduleId}/questions/${questionId}`,
+      {
+        method: "PUT",
+        body: values,
+      },
+    );
+    questionsReq.setData(
+      questions.map((q) => (q._id === questionId ? saved : q)),
+    );
+  }
 
-	async function handleDeleteQuestion(questionId) {
-		await apiFetch(`/api/modules/${moduleId}/questions/${questionId}`, {
-			method: "DELETE",
-		});
-		questionsReq.setData(questions.filter((q) => q._id !== questionId));
-	}
+  async function handleDeleteQuestion(questionId) {
+    await apiFetch(`/api/modules/${moduleId}/questions/${questionId}`, {
+      method: "DELETE",
+    });
+    questionsReq.setData(questions.filter((q) => q._id !== questionId));
+  }
 
-	async function handleUpdate(values) {
-		const saved = await apiFetch(`/api/modules/${moduleId}`, {
-			method: "PUT",
-			body: values,
-		});
-		setModule(saved);
-		setEditing(false);
-	}
+  async function handleUpdate(values) {
+    const saved = await apiFetch(`/api/modules/${moduleId}`, {
+      method: "PUT",
+      body: values,
+    });
+    setModule(saved);
+    setEditing(false);
+  }
 
-	async function handleDelete() {
-		if (
-			!window.confirm(
-				`Delete '${module.title}' and all of its questions? This cannot be undone.`,
-			)
-		)
-			return;
-		try {
-			await apiFetch(`/api/modules/${moduleId}`, { method: "DELETE" });
-			navigate("/dashboard");
-		} catch (err) {
-			setDeleteError(err.message);
-		}
-	}
+  async function handleDelete() {
+    if (
+      !window.confirm(
+        `Delete '${module.title}' and all of its questions? This cannot be undone.`,
+      )
+    )
+      return;
+    try {
+      await apiFetch(`/api/modules/${moduleId}`, { method: "DELETE" });
+      navigate("/dashboard");
+    } catch (err) {
+      setDeleteError(err.message);
+    }
+  }
 
-	if (loading) return <p className="loading">Opening module...</p>;
+  if (loading) return <p className="loading">Opening module...</p>;
 
-	if (error) {
-		return (
-			<main className="module-page">
-				<Alert>{error}</Alert>
-				<button type="button" onClick={reload}>
-					Try again
-				</button>
-				<Link to="/dashboard">‹ Back to dashboard</Link>
-			</main>
-		);
-	}
+  if (error) {
+    return (
+      <main className="module-page">
+        <Alert>{error}</Alert>
+        <button type="button" onClick={reload}>
+          Try again
+        </button>
+        <Link to="/dashboard">‹ Back to dashboard</Link>
+      </main>
+    );
+  }
 
-	return (
-		<main className="module-page split">
-			<section className="split-guide">
-				<Link to="/dashboard">‹ Back to dashboard</Link>
+  return (
+    <main className="module-page split">
+      <section className="split-guide">
+        <Link to="/dashboard">‹ Back to dashboard</Link>
 
-				{editing ? (
-					<ModuleForm
-						initialValues={module}
-						submitLabel="Save changes"
-						onSubmit={handleUpdate}
-						onCancel={() => setEditing(false)}
-					/>
-				) : (
-					<div className="module-info">
-						<h1>{module.title}</h1>
-						{module.link && (
-							<p>
-								<a href={module.link} target="_blank" rel="noreferrer">
-									{module.link}
-								</a>
-							</p>
-						)}
-						{module.text && <p className="module-text">{module.text}</p>}
-						<button type="button" onClick={() => setEditing(true)}>
-							Edit
-						</button>
-						<button type="button" onClick={handleDelete}>
-							Delete
-						</button>
-						<Alert>{deleteError}</Alert>
-					</div>
-				)}
-			</section>
+        {editing ? (
+          <ModuleForm
+            initialValues={module}
+            submitLabel="Save changes"
+            onSubmit={handleUpdate}
+            onCancel={() => setEditing(false)}
+          />
+        ) : (
+          <div className="module-info">
+            <h1>{module.title}</h1>
+            {module.link && (
+              <p>
+                <a href={module.link} target="_blank" rel="noreferrer">
+                  {module.link}
+                </a>
+              </p>
+            )}
+            {module.text && <p className="module-text">{module.text}</p>}
+            <button type="button" onClick={() => setEditing(true)}>
+              Edit
+            </button>
+            <button type="button" onClick={handleDelete}>
+              Delete
+            </button>
+            <Alert>{deleteError}</Alert>
+          </div>
+        )}
+      </section>
 
-			<section className="split-practice">
-				<h2>Practice questions ({questions.length})</h2>
+      <section className="split-practice">
+        <h2>Practice questions ({questions.length})</h2>
         {questions.length > 0 && (
           <Link className='start-quiz' to={`/modules/${moduleId}/quiz`}>
             Start quiz
           </Link>
         )}
-				{!adding && (
-					<button type="button" onClick={() => setAdding(true)}>
-						+ Add question
-					</button>
-				)}
+        {!adding && (
+          <button type="button" onClick={() => setAdding(true)}>
+            + Add question
+          </button>
+        )}
 
-				{adding && (
-					<QuestionForm
-						submitLabel="+ Add question"
-						onSubmit={handleAddQuestion}
-						onCancel={() => setAdding(false)}
-					/>
-				)}
+        {adding && (
+          <QuestionForm
+            submitLabel="+ Add question"
+            onSubmit={handleAddQuestion}
+            onCancel={() => setAdding(false)}
+          />
+        )}
 
-				{questionsReq.loading && (
-					<p className="loading">Loading questions...</p>
-				)}
-				{questionsReq.error && (
-					<div>
-						<Alert>{questionsReq.error}</Alert>
-						<button type="button" onClick={questionsReq.reload}>
-							Try again
-						</button>
-					</div>
-				)}
-				{!questionsReq.loading &&
-					!questionsReq.error &&
-					questions.length === 0 &&
-					!adding && (
-						<p className="empty">
-							No questions yet. Add one to start practicing.
-						</p>
-					)}
+        {questionsReq.loading && (
+          <p className="loading">Loading questions...</p>
+        )}
+        {questionsReq.error && (
+          <div>
+            <Alert>{questionsReq.error}</Alert>
+            <button type="button" onClick={questionsReq.reload}>
+              Try again
+            </button>
+          </div>
+        )}
+        {!questionsReq.loading &&
+          !questionsReq.error &&
+          questions.length === 0 &&
+          !adding && (
+            <p className="empty">
+              No questions yet. Add one to start practicing.
+            </p>
+          )}
 
-				<ol className="question-list">
-					{questions.map((q) => (
-						<QuestionItem
-							key={q._id}
-							question={q}
-							onUpdate={handleUpdateQuestion}
-							onDelete={handleDeleteQuestion}
-						/>
-					))}
-				</ol>
-			</section>
-		</main>
-	);
+        <ol className="question-list">
+          {questions.map((q) => (
+            <QuestionItem
+              key={q._id}
+              question={q}
+              onUpdate={handleUpdateQuestion}
+              onDelete={handleDeleteQuestion}
+            />
+          ))}
+        </ol>
+      </section>
+    </main>
+  );
 }
