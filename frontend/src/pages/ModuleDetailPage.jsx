@@ -7,6 +7,7 @@ import ModuleForm from '../components/ModuleForm.jsx';
 import Alert from '../components/Alert.jsx';
 import QuestionForm from '../components/QuestionForm.jsx';
 import QuestionItem from '../components/QuestionItem.jsx';
+import StudyGuidePanel from '../components/StudyGuidePanel.jsx';
 
 export default function ModuleDetailPage() {
   const { moduleId } = useParams();
@@ -51,6 +52,12 @@ export default function ModuleDetailPage() {
       method: 'DELETE',
     });
     questionsReq.setData(questions.filter((q) => q._id !== questionId));
+  }
+
+  //After a new guide: show it and reload the questions on the right
+  function handleGuideChange(updatedModule) {
+    setModule(updatedModule);
+    questionsReq.reload();
   }
 
   async function handleUpdate(values) {
@@ -151,6 +158,7 @@ export default function ModuleDetailPage() {
               <Alert>{deleteError}</Alert>
             </div>
           )}
+          <StudyGuidePanel module={module} onChange={handleGuideChange} />
         </section>
 
         <section className='split-practice'>

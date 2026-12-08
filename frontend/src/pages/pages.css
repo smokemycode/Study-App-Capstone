@@ -168,3 +168,33 @@ progress { width: 100%; height: 10px; accent-color: var(--green); }
   .split.show-guide .split-practice,
   .split.show-practice .split-guide { display: none; }
 }
+
+/* Module page: AI study guide */
+.guide-panel { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); }
+.guide { line-height: 1.6; }
+.guide-h2 { font-family: var(--mono); font-size: 1rem; color: var(--accent); margin: 1.5rem 0 0.5rem; }
+.guide-terms { list-style: none; padding: 0; margin: 0; }
+.guide-terms li { padding: 0.25rem 0; }
+.guide-terms code, .guide-code pre { font-family: var(--mono); background: var(--panel-2); }
+.guide-terms code { color: var(--green); padding: 0.1rem 0.35rem; border-radius: 4px; }
+.guide-code { margin: 0 0 1rem; }
+.guide-code pre {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-x: auto; /* long lines scroll instead of breaking the layout */
+}
+.guide-form { display: flex; flex-direction: column; gap: 0.75rem; }
+.guide-form textarea { font-family: var(--mono); }
+.guide-modes { display: flex; gap: 0.5rem; }
+.guide-output {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+}
+.guide-output p { margin: 0.25rem 0; }
+.guide-redo { margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+.guide-redo summary { cursor: pointer; color: var(--muted); }
