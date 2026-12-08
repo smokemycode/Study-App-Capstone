@@ -1,7 +1,7 @@
 // Study guide logic: AI summary, key terms, code examples and questions for one module
 import Question from "../models/Question.js";
 import { generateStudyGuide } from "../utils/ai.js";
-import { textFromNotes } from "../utils/extractText.js";
+import { textFromNotes, textFromUrl } from "../utils/extractText.js";
 
 // Makes an Error that carries an HTTP status for our error handler
 function httpError(status, message) {
@@ -13,7 +13,13 @@ function httpError(status, message) {
 // Gets the study text from the request. For now only pasted notes. 
 async function getStudyText(req) {
   const notes = req.body?.notes?.trim();
-  if (!notes) throw httpError(400, 'Paste some notes first.');
+  const url = req.body?.url?.trim();
+  const sent = [url, notes].filter(Boolean).length;
+
+  if (sent === 0) throw httpError(400, 'Paste some notes or add a link.');
+  if (sent > 1) throw httpError(400, 'Send only one of notes or a link, not both.');
+
+  if (url) return { text: await textFromUrl(url), saved: { link: url } };
   return { text: textFromNotes(notes), saved: { text: notes } };
 }
 
