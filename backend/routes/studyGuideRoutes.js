@@ -5,7 +5,7 @@ import { createStudyGuide, deleteStudyGuide } from '../controllers/studyGuideCon
 // mergeParams lets this router read :moduleId from the module URL
 const router = Router({ mergeParams: true });
 
-router.post('/', createStudyGuide); // JSON { notes }
+router.post('/', uploadPdf, createStudyGuide); // JSON { notes } or { url }, or form-data with a "pdf" file
 router.delete('/', deleteStudyGuide);
 
 export default router;
