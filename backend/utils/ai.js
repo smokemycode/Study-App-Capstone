@@ -96,10 +96,14 @@ export async function generateStudyGuide(text, moduleTitle) {
         systemInstruction: SYSTEM_PROMPT,
         responseMimeType: 'application/json',
         responseJsonSchema,
+        abortSignal: AbortSignal.timeout(60_000), // stop waiting after 60 seconds
       },
     });
   } catch (err) {
     console.error('Gemini request failed:', err);
+    if (err.name === 'TimeoutError' || err.name === 'AbortError') {
+      throw httpError(504, 'The AI took too long to answer. Try again in a few minutes.');
+    }
     if (err instanceof ApiError && (err.status === 429 || err.status === 503)) {
       throw httpError(502, 'The AI is busy right now. Wait a minute and try again.');
     }
