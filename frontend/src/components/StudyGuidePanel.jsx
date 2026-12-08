@@ -20,7 +20,7 @@ export default function StudyGuidePanel({ module, onChange }) {
             <p className='muted'>
               This replaces the guide and the AI questions. Yours stay.
             </p>
-            <StudyGuideView onGenerate={generate} generating={generating} />
+            <StudyGuideForm onGenerate={generate} generating={generating} />
             <button className='btn-danger' type='button' onClick={removeGuide}>
               Delete this guide
             </button>
