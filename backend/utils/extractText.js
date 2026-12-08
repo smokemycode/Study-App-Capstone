@@ -2,6 +2,7 @@
 import dns from 'node:dns/promises';
 import net from 'node:net';
 import * as cheerio from 'cheerio';
+import { PDFParse } from 'pdf-parse';
 
 // Most study notes fit easily in this. Anything bigger is rejected with a clear message instead of being silently cut off.
 export const MAX_CHARS = 100_000;
@@ -39,6 +40,24 @@ export function checkLength(text) {
 // ---- NOTES ----
 export function textFromNotes(notes) {
   return checkLength(cleanText(notes));
+}
+
+// ---- PDFS ----
+export async function textFromPdf(buffer) {
+  const parser = new PDFParse({ data: buffer });
+  try {
+    const result = await parser.getText();
+    const text = cleanText(result.text);
+    if (!text) {
+      throw httpError(400, "We couldn't find any text in that PDF. If it's a scanned image, paste the text instead.");
+    }
+    return checkLength(text);
+  } catch (err) {
+    if (err.status) throw err;
+    throw httpError(400, "We couldn't read that PDF. Make sure it isn't password-protected.");
+  } finally {
+    await parser.destroy();
+  }
 }
 
 // ---- LINKS ----
@@ -125,7 +144,10 @@ export async function textFromUrl(rawUrl) {
 
   const type = response.headers.get('content-type') || '';
 
-  if (!type.includes('text/html') && !type.includes('text/plain')) {
+  if (type.includes('application/pdf')) {
+    return textFromPdf(Buffer.from(await response.arrayBuffer()));
+  }
+  if (type.includes('text/html') && !type.includes('text/plain')) {
     throw httpError(400, 'That link is not a web page we can read.');
   }
 

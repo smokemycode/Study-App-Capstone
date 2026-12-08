@@ -1,7 +1,7 @@
 // Study guide logic: AI summary, key terms, code examples and questions for one module
 import Question from "../models/Question.js";
 import { generateStudyGuide } from "../utils/ai.js";
-import { textFromNotes, textFromUrl } from "../utils/extractText.js";
+import { textFromNotes, textFromPdf, textFromUrl } from "../utils/extractText.js";
 
 // Makes an Error that carries an HTTP status for our error handler
 function httpError(status, message) {
@@ -10,15 +10,16 @@ function httpError(status, message) {
   return err;
 }
 
-// Gets the study text from the request. For now only pasted notes. 
+// Works out which kind of material was sent. Only one is allowed: a PDF file, a link, or pasted notes.
 async function getStudyText(req) {
   const notes = req.body?.notes?.trim();
   const url = req.body?.url?.trim();
-  const sent = [url, notes].filter(Boolean).length;
+  const sent = [req.file, url, notes].filter(Boolean).length;
 
   if (sent === 0) throw httpError(400, 'Paste some notes or add a link.');
   if (sent > 1) throw httpError(400, 'Send only one of notes or a link, not both.');
 
+  if (req.file) return { text: await textFromPdf(req.file.buffer), saved: {} };
   if (url) return { text: await textFromUrl(url), saved: { link: url } };
   return { text: textFromNotes(notes), saved: { text: notes } };
 }
