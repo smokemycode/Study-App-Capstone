@@ -103,7 +103,7 @@ export default function StudyGuideForm({ onGenerate, generating }) {
             : "> Waiting for text..."}
         </p>
         <p className="muted">
-          AI will build: summary · key terms · code examples · 10 questions
+          AI will build: summary · key terms · code examples · 10 questions.
         </p>
       </div>
     </form>
