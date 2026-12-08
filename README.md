@@ -26,9 +26,23 @@ MongoDB Atlas, Express 5, React with Vite, Node.js. Auth uses JWT tokens and bcr
    MONGO_URI=your MongoDB Atlas connection string
    JWT_SECRET=any long random string
    CLIENT_URL=http://localhost:5173
+   GEMINI_API_KEY=your Gemini API key (optional, only for AI study guides)
+   GEMINI_MODEL=gemini-4-hydrogen
    ```
 3. Start the API: `cd backend && npm run dev`
 4. Start the app in a second terminal: `cd frontend && npm run dev`
+
+## AI study guides (optional)
+
+StudyForge can turn your notes, a web link or a PDF into a summary, key terms, code examples and about 10 practice questions using Google Gemini.
+
+1. Get a free key at https://aistudio.google.com/apikey
+2. Put it in `backend/.env` as `GEMINI_API_KEY` (never commit it).
+3. Restart the API.
+
+Without a key the rest of the app still works, and the study guide button returns a 503 with a clear message.
+
+⚠️ The free Gemini tier lets Google use what you send to improve its products, so don't paste personal or private information into a study guide.
 
 ## API endpoints
 
@@ -61,6 +75,13 @@ All routes start with `/api`. 🔒 means you must send `Authorization: Bearer <t
 | PUT 🔒 | /api/modules/:moduleId/questions/:questionId | Edit any of those fields. |
 | DELETE 🔒 | /api/modules/:moduleId/questions/:questionId | Delete a question. |
 | POST 🔒 | /api/modules/:moduleId/questions/:questionId/answer | Answer it. Body: `choice`. Right moves the status up (New → Learning → Mastered), wrong moves it down one step. Returns `correct`, `answer`, `status`. |
+
+### AI study guide (inside one of your modules)
+
+| Method | URL | What it does |
+| --- | --- | --- |
+| POST 🔒 | /api/modules/:moduleId/study-guide | Build a study guide with Gemini. Send **one** of: JSON `notes` (200+ characters), JSON `url` (a public web page or PDF link), or form-data file field `pdf` (10 MB max). Saves `summary`, `keyTerms` and `codeExamples` on the module, replaces its old AI questions, and returns `{ module, questions }`. |
+| DELETE 🔒 | /api/modules/:moduleId/study-guide | Clear the guide from the module and delete its AI questions. Your own questions stay. |
 
 ### Other
 
