@@ -70,13 +70,26 @@ export function cleanQuestions(questions) {
     );
 }
 
+// Gemini sometimes answers "busy" (503) or "too many requests" (429). Try up to 3 times, waiting a little longer each time (2s, then 4s)
+async function callGemini(client, request) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await client.models.generateContent(request);
+    } catch (err) {
+      const busy = err instanceof ApiError && (err.status === 503 || err.status === 429);
+      if (!busy || attempt === 3) throw err;
+      await new Promise((resolve) => setTimeout(resolve, attempt * 2000));
+    }
+  }
+}
+
 // Study text in, { summary, keyTerms, codeExamples, questions } out.
 export async function generateStudyGuide(text, moduleTitle) {
   const client = getClient();
 
   let response;
   try {
-    response = await client.models.generateContent({
+    response = await callGemini(client, {
       model: process.env.GEMINI_MODEL || 'gemini-3.8-flash',
       contents: `Module: ${moduleTitle}\n\n<study_material>\n${text}\n</study_material>`,
       config: {
@@ -87,7 +100,7 @@ export async function generateStudyGuide(text, moduleTitle) {
     });
   } catch (err) {
     console.error('Gemini request failed:', err);
-    if (err instanceof ApiError && err.status === 429) {
+    if (err instanceof ApiError && (err.status === 429 || err.status === 503)) {
       throw httpError(502, 'The AI is busy right now. Wait a minute and try again.');
     }
     if (err instanceof ApiError && (err.status === 400 || err.status === 403)) {
