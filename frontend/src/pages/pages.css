@@ -18,6 +18,31 @@
 }
 .section-head { margin-bottom: 16px; }
 
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.stat-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.stat-value { font-size: 32px; font-weight: 600; line-height: 1.1; }
+.stat-label { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; }
+.stat-mastered { box-shadow: inset 3px 0 0 var(--green); }
+.stat-mastered .stat-value { color: var(--green); }
+.stat-learning { box-shadow: inset 3px 0 0 var(--yellow); }
+.stat-learning .stat-value { color: var(--yellow); }
+.stat-new { box-shadow: inset 3px 0 0 var(--purple); }
+.stat-new .stat-value { color: var(--purple); }
+
 .add-module,
 .start-quiz,
 .progress-link {

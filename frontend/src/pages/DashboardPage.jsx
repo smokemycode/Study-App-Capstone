@@ -4,10 +4,13 @@ import { useAuth } from "../hooks/useAuth.js";
 import { useApi } from "../hooks/useApi.js";
 import Alert from "../components/Alert.jsx";
 import Logo from "../components/Logo.jsx";
+import StatTile from "../components/StatTile.jsx";
 
 export default function DashboardPage() {
   const { user } = useAuth();
   const { data: modules, loading, error, reload } = useApi("/api/modules");
+  const progressReq = useApi('/api/progress');
+  const totals = progressReq.data?.totals;
 
   return (
     <div className="dashboard">
@@ -21,6 +24,15 @@ export default function DashboardPage() {
           My Progress
         </Link>
       </header>
+
+      {totals && (
+        <section className='stat-row' aria-label='Your progress'>
+          <StatTile label='Questions' value={totals.total} />
+          <StatTile label='Mastered' value={totals.mastered} tone='mastered' />
+          <StatTile label='Learning' value={totals.learning} tone='learning' />
+          <StatTile label='New' value={totals.new} tone='new' />
+        </section>
+      )}
 
       <div className="section-head">
         <h2>My Modules</h2>
