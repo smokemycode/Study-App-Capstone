@@ -13,7 +13,7 @@ const PORT = process.env.PORT || 5000;
 
 // Let React app access the backend API
 app.use(cors({ origin: process.env.CLIENT_URL }));
-app.use(express.json());
+app.use(express.json({ limit: '1mb' })); // Parse JSON request body
 
 // Test route to check if the server is running
 app.get('/api/health', (req, res) => {

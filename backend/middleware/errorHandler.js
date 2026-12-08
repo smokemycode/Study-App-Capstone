@@ -19,5 +19,8 @@ export function errorHandler(err, req, res, next) {
 	if (err.name === "CastError") {
 		return res.status(400).json({ message: "Invalid id" });
 	}
+  if (err.status) {
+    return res.status(err.status).json({ message: err.message });
+  }
 	res.status(500).json({ message: "Something went wrong on the server" });
 }
