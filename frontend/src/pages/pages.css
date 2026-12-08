@@ -66,17 +66,25 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
 }
 .module-item {
-  padding: 16px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 150px;
+  padding: 20px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--panel);
+  transition: border-color 0.15s, transform 0.15s;
 }
-.module-item:hover { border-color: var(--accent); }
-.module-item a { font-size: 16px; font-weight: 500; }
+.module-item:hover { border-color: var(--accent); transform: translateY(-2px); }
+.module-title { font-size: 18px; font-weight: 600; color: var(--text); }
+.module-title::after { content: ''; position: absolute; inset: 0; }
+.module-item:hover .module-title { color: var(--accent); }
 .module-link {
   display: block;
   overflow: hidden;
@@ -86,6 +94,10 @@
   font-family: var(--mono);
   font-size: 12.5px;
 }
+.module-stats { margin-top: auto; font-size: 13px; }
+.module-stats-row { display: flex; justify-content: space-between; margin-bottom: 6px; color: var(--muted); }
+.module-mastered { color: var(--green); }
+.module-stats progress { height: 8px; }
 
 /* Add module page and the forms */
 .add-module-page,

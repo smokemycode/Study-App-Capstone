@@ -6,11 +6,38 @@ import Alert from "../components/Alert.jsx";
 import Logo from "../components/Logo.jsx";
 import StatTile from "../components/StatTile.jsx";
 
+// A card's question count and mastery bar
+function ModuleStats({ counts }) {
+  const total = counts?.total || 0;
+  const mastered = counts?.Mastered || 0;
+
+  if (total === 0) {
+    return <p className='module-stats muted'>No questions yet</p>;
+  }
+
+  const percent = Math.round((mastered / total) * 100);
+  return (
+    <div className='module-stats'>
+      <div className='module-stats-row'>
+        <span>{total} {total === 1 ? 'question' : 'questions'}</span>
+        <span className='module-mastered'>{percent}% mastered</span>
+      </div>
+      <progress value={mastered} max={total} aria-label={`${percent}% mastered`} />
+    </div>
+  );
+}
+
 export default function DashboardPage() {
   const { user } = useAuth();
   const { data: modules, loading, error, reload } = useApi("/api/modules");
   const progressReq = useApi('/api/progress');
   const totals = progressReq.data?.totals;
+
+  // Look up a module's question counts by its ID
+  const countsById = {};
+  for (const m of progressReq.data?.modules || []) {
+    countsById[m.moduleId] =m;
+  }
 
   return (
     <div className="dashboard">
@@ -63,8 +90,11 @@ export default function DashboardPage() {
           <ul className="module-list">
             {modules.map((m) => (
               <li key={m._id} className="module-item">
-                <Link to={`/modules/${m._id}`}>{m.title}</Link>
-                {m.link && <span className="module-link"> · {m.link}</span>}
+                <Link to={`/modules/${m._id}`} className='module-title'>
+                {m.title}
+                </Link>
+                {m.link && <span className="module-link">{m.link}</span>}
+                <ModuleStats counts={countsById[m._id]} />
               </li>
             ))}
           </ul>
