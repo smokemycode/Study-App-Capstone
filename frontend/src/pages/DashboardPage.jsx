@@ -55,9 +55,9 @@ export default function DashboardPage() {
       {totals && (
         <section className='stat-row' aria-label='Your progress'>
           <StatTile label='Questions' value={totals.total} />
-          <StatTile label='Mastered' value={totals.mastered} tone='mastered' />
-          <StatTile label='Learning' value={totals.learning} tone='learning' />
-          <StatTile label='New' value={totals.new} tone='new' />
+          <StatTile label='Mastered' value={totals.Mastered} tone='mastered' />
+          <StatTile label='Learning' value={totals.Learning} tone='learning' />
+          <StatTile label='New' value={totals.New} tone='new' />
         </section>
       )}
 
