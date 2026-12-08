@@ -26,7 +26,7 @@ export default function StudyGuideForm({ onGenerate, generating }) {
       // Files have to be sent as form data, not JSON. The field name "pdf" must match uploadPdf on the server.
       const formData = new FormData();
       formData.append("pdf", file);
-      onGenerate({ formData });
+      onGenerate(formData);
     }
   }
 
