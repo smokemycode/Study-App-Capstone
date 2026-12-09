@@ -173,6 +173,9 @@ export default function QuizPage() {
               : `❌ Not quite. The answer is: ${result.answer}`}
           </p>
           <p className="question-meta">Status is now: {result.status}</p>
+          <p className='quiz-xp'>
+              +{result.xpGained} XP · 🔥 {result.streak}-day streak
+          </p>
           <button type="button" onClick={handleNext}>
             {index + 1 === questions.length ? "See score" : "Next question"}
           </button>

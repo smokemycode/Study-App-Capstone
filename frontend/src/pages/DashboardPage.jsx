@@ -40,6 +40,7 @@ export default function DashboardPage() {
   const { data: modules, loading, error, reload } = useApi("/api/modules");
   const progressReq = useApi("/api/progress");
   const totals = progressReq.data?.totals;
+  const player = progressReq.data?.player;
 
   // Look up a module's question counts by its ID
   const countsById = {};
@@ -66,6 +67,8 @@ export default function DashboardPage() {
           <StatTile label="Mastered" value={totals.Mastered} tone="mastered" />
           <StatTile label="Learning" value={totals.Learning} tone="learning" />
           <StatTile label="New" value={totals.New} tone="new" />
+          <StatTile label='XP' value={player?.xp ?? 0} tone='xp' />
+          <StatTile label='Day Streak' value={`🔥 ${player?.streak ?? 0}`} tone='streak' />
         </section>
       )}
 

@@ -41,7 +41,8 @@ export default function ProgressPage() {
     );
   }
 
-  const { totals, modules } = data;
+  const { totals, modules, trophies = [] } = data;
+  const earnedCount = trophies.filter((t) => t.earned).length;
 
   return (
     <div className="progress-page">
@@ -49,6 +50,24 @@ export default function ProgressPage() {
         ‹ Back to dashboard
       </Link>
       <h1>My Progress</h1>
+      <section className='trophies'>
+        <h2>
+          Trophies ({earnedCount} of {trophies.length})
+        </h2>
+        <ul className='trophy-list'>
+          {trophies.map((t) => (
+            <li key={t._id} className={t.earned ? 'trophy earned' : 'trophy'} >
+              <span className='trophy-icon' aria-hidden='true'>
+                {t.icon}
+              </span>
+              <strong>{t.name}</strong>
+              <span className='trophy-hint'>
+                {t.earned ? 'Earned' : t.hint}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {totals.total === 0 ? (
         <EmptyState
