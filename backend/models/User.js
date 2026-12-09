@@ -17,10 +17,17 @@ const userSchema = new mongoose.Schema({
         match: [/.+\@.+\..+/, "Please fill a valid email address"],
     },
     password: {
-        type: String,
-        required: true,
+        type: String, // Google users have no password, so only require it when there's no googleId
+        required: function() {
+            return !this.googleId;
+        },
         minlength: 8,
         select: false, // don't return password by default
+    },
+    googleId: {
+      type: String,
+      unique: true,
+      sparse: true, // lets many users have no googleId
     },
     xp: {
         type: Number,
