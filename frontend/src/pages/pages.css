@@ -180,6 +180,7 @@ progress { width: 100%; height: 10px; accent-color: var(--green); }
   border-radius: var(--radius);
   background: var(--panel-2);
 }
+.split-practice .start-quiz + .progress-link { margin-left: 8px; }
 .module-info a { word-break: break-all; }
 .module-text { white-space: pre-wrap; color: var(--muted); }
 .split-practice h2 { margin-bottom: 12px; }

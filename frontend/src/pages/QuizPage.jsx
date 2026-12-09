@@ -1,6 +1,6 @@
 // /modules/:moduleId/quiz: answer the module's questions one at a time
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { apiFetch } from "../services/api.js";
 import { useApi } from "../hooks/useApi.js";
 import Alert from "../components/Alert.jsx";
@@ -9,8 +9,10 @@ import Loading from "../components/Loading.jsx";
 
 export default function QuizPage() {
   const { moduleId } = useParams();
+  const [searchParams] = useSearchParams();
+  const weakOnly = searchParams.get('mode') === 'weak';
   const {
-    data: questions,
+    data: allQuestions,
     loading,
     error,
     reload,
@@ -34,11 +36,34 @@ export default function QuizPage() {
     );
   }
 
+  // Weak-spot mode skips questions you've already mastered
+  const questions = weakOnly
+    ? allQuestions.filter((q) => q.status !== 'Mastered')
+    : allQuestions;
+
   const backLink = (
     <Link className="back-link" to={`/modules/${moduleId}`}>
       ‹ Back to module
     </Link>
   );
+
+  if (weakOnly && questions.length === 0 && allQuestions.length > 0) {
+    return (
+      <div className="quiz-page">
+        {backLink}
+        <EmptyState
+          icon="🏆"
+          title="No weak spots!"
+          action={
+            <Link to={`/modules/${moduleId}/quiz`} className="button-link">
+              Take the full quiz
+            </Link>
+          }>
+          You've mastered every question in this module.
+        </EmptyState>
+      </div>
+    );
+  }
 
   if (questions.length === 0) {
     return (
@@ -102,6 +127,7 @@ export default function QuizPage() {
   }
 
   function restart() {
+    reload();
     setIndex(0);
     setScore(0);
     setResult(null);
@@ -119,6 +145,7 @@ export default function QuizPage() {
     <div className="quiz-page">
       {backLink}
       <p className="quiz-progress">
+        {weakOnly && "Weak-spot quiz · "}
         Question {index + 1} of {questions.length}
       </p>
       <h1 className="quiz-prompt">{question.prompt}</h1>

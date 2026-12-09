@@ -170,6 +170,11 @@ export default function ModuleDetailPage() {
               Start quiz
             </Link>
           )}
+          {questions.some((q) => q.status !== 'Mastered') && (
+            <Link className='progress-link' to={`/modules/${moduleId}/quiz?mode=weak`}>
+              Weak-spot quiz
+            </Link>
+          )}
           {!adding && (
             <button type='button' onClick={() => setAdding(true)}>
               + Add question
