@@ -1,6 +1,8 @@
 // Question logic: practice questions inside one of the user's modules
 import mongoose from 'mongoose';
 import Question from '../models/Question.js';
+import User from '../models/User.js';
+import { nextStreak } from '../utils/streak.js';
 
 // The steps a question climbs as you get it right
 const STATUS_STEPS = ['New', 'Learning', 'Mastered'];
@@ -96,5 +98,26 @@ export async function answerQuestion(req, res) {
     const newStep = correct ? Math.min(step + 1, lastStep) : Math.max(step - 1, 0);
     question.status = STATUS_STEPS[newStep];
     await question.save();
-    res.json({ correct, answer: question.answer, status: question.status });
+    
+    // XP: 10 for a right answer, 2 for trying. Streak counts study days in a row.
+    const xpGained = correct ? 10 : 2;
+    const streak = nextStreak(req.user);
+    const player = await User.findByIdAndUpdate(
+        req.user._id,
+        {
+            $inc: { xp: xpGained },
+            $set: { streak, lastStudied: new Date() },
+            $max: { bestStreak: streak },
+        },
+        { returnDocument: 'after' },
+    );
+
+    res.json({
+        correct,
+        answer: question.answer,
+        status: question.status,
+        xpGained,
+        xp: player.xp,
+        streak: player.streak,
+    });
 }
