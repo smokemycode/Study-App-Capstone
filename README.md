@@ -22,6 +22,16 @@ StudyForge is a full-stack MERN study app for bootcamp students. Add a module fo
 - API: https://study-app-api-ob9c.onrender.com (free plan, so the first request can take about a minute while it wakes up)
 - App: https://studyforge-az47.onrender.com/
 
+## Screenshots
+
+| Dashboard | Module page |
+| --- | --- |
+| ![Dashboard with XP, streak and module cards](docs/images/dashboard.png) | ![Module page with the AI study guide and practice questions](docs/images/module.png) |
+
+| Quiz | Progress and trophies |
+| --- | --- |
+| ![Quiz showing a correct answer and XP gained](docs/images/quiz.png) | ![Progress page with mastery bars and trophies](docs/images/progress.png) |
+
 ## Tech
 
 - **Frontend:** React 19, React Router 7, Vite, plain CSS
