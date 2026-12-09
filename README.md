@@ -1,6 +1,21 @@
+![StudyForge: turn every course into progress](docs/images/studyforge-banner.gif)
+
 # 📖 StudyForge
 
-A MERN app where bootcamp students add course modules, study with guides and practice questions, and track mastery.
+StudyForge is a full-stack MERN study app for bootcamp students. Add a module for each topic you're learning, practice with multiple-choice questions, and watch each question climb from **New → Learning → Mastered**. Paste your notes, a link, or a PDF, and Google Gemini builds a study guide and about 10 practice questions for you.
+
+## Features
+
+- 🔐 **Accounts**: register and log in with email and password (bcrypt + JWT), or **Sign in with Google**.
+- 📚 **Modules**: create, edit and delete a module for each course topic. You only ever see your own.
+- ✏️ **Practice questions**: add, edit and delete multiple-choice questions by hand.
+- 🤖 **AI study guides**: turn notes, a web link or a PDF into a summary, key terms, code examples and practice questions (Google Gemini).
+- 🧠 **Quiz mode**: answer one question at a time. Right answers move a question up a level, wrong answers move it down.
+- 🎯 **Weak-spot quiz**: only quizzes you on questions you haven't mastered yet.
+- 📈 **Progress page**: New / Learning / Mastered counts for every module and topic.
+- ⭐ **XP, streaks and trophies**: earn XP for every answer, keep a daily study streak, and unlock 6 trophies.
+- 🎨 **Themes**: light or dark mode with blue, purple or teal accents, saved in your browser.
+- 📱 **Responsive**: an editor-style layout that switches to Guide / Practice tabs on phones.
 
 ## Live links
 
@@ -9,7 +24,12 @@ A MERN app where bootcamp students add course modules, study with guides and pra
 
 ## Tech
 
-MongoDB Atlas, Express 5, React with Vite, Node.js. Auth uses JWT tokens and bcrypt password hashing.
+- **Frontend:** React 19, React Router 7, Vite, plain CSS
+- **Backend:** Node.js, Express 5, Mongoose, MongoDB Atlas
+- **Auth:** JWT, bcryptjs, Google Identity Services (`@react-oauth/google`, `google-auth-library`)
+- **AI and files:** Google Gemini (`@google/genai`), Zod, Multer, pdf-parse, Cheerio
+- **Hosting:** Render (Web Service for the API, Static Site for the app)
+- **Tools:** Git and GitHub, Postman, VS Code
 
 ## Run it locally
 
@@ -30,9 +50,14 @@ MongoDB Atlas, Express 5, React with Vite, Node.js. Auth uses JWT tokens and bcr
    GEMINI_MODEL=gemini-4-hydrogen
    GOOGLE_CLIENT_ID=your Google OAuth Client ID (optional, for Sign in with Google)
    ```
-   For Sign in with Google, also create `frontend/.env` with `VITE_GOOGLE_CLIENT_ID=` set to the same Client ID
-3. Start the API: `cd backend && npm run dev`
-4. Start the app in a second terminal: `cd frontend && npm run dev`
+3. Create `frontend/.env`:
+   ```
+   VITE_API_URL=http://localhost:5000
+   VITE_GOOGLE_CLIENT_ID=your Google OAuth Client ID (optional, same as the backend's)
+   ```
+   Both folders have a `.env.example` you can copy.
+4. Start the API: `cd backend && npm run dev`
+5. Start the app in a second terminal: `cd frontend && npm run dev`
 
 ## AI study guides (optional)
 
@@ -77,7 +102,7 @@ All routes start with `/api`. 🔒 means you must send `Authorization: Bearer <t
 | POST 🔒 | /api/modules/:moduleId/questions | Add a question. Body: `prompt`, `choices` (2 or more), `answer` (must match a choice), `topic`. |
 | PUT 🔒 | /api/modules/:moduleId/questions/:questionId | Edit any of those fields. |
 | DELETE 🔒 | /api/modules/:moduleId/questions/:questionId | Delete a question. |
-| POST 🔒 | /api/modules/:moduleId/questions/:questionId/answer | Answer it. Body: `choice`. Right moves the status up (New → Learning → Mastered), wrong moves it down one step. Returns `correct`, `answer`, `status`. |
+| POST 🔒 | /api/modules/:moduleId/questions/:questionId/answer | Answer it. Body: `choice`. Right moves the status up (New → Learning → Mastered), wrong moves it down one step. Also gives XP (10 right, 2 wrong) and updates your daily streak. Returns `correct`, `answer`, `status`, `xpGained`, `xp`, `streak`. |
 
 ### AI study guide (inside one of your modules)
 
@@ -85,6 +110,12 @@ All routes start with `/api`. 🔒 means you must send `Authorization: Bearer <t
 | --- | --- | --- |
 | POST 🔒 | /api/modules/:moduleId/study-guide | Build a study guide with Gemini. Send **one** of: JSON `notes` (200+ characters), JSON `url` (a public web page or PDF link), or form-data file field `pdf` (10 MB max). Saves `summary`, `keyTerms` and `codeExamples` on the module, replaces its old AI questions, and returns `{ module, questions }`. |
 | DELETE 🔒 | /api/modules/:moduleId/study-guide | Clear the guide from the module and delete its AI questions. Your own questions stay. |
+
+### Progress
+
+| Method | URL | What it does |
+| --- | --- | --- |
+| GET 🔒 | /api/progress | Your question counts (New / Learning / Mastered) in `totals`, per module and per topic in `modules`, your `player` stats (`xp`, `streak`, `bestStreak`) and all `trophies` with `earned: true/false`. |
 
 ### Other
 

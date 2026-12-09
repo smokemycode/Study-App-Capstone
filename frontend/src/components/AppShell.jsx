@@ -77,7 +77,7 @@ export default function AppShell() {
             <button 
               key={a}
               type='button'
-              className={a === theme.accent ? `swatch swatch=${a} active` : `swatch swatch-${a}`}
+              className={a === theme.accent ? `swatch swatch=${a} active` : `swatch swatch=${a}`}
               onClick={() => theme.setAccent(a)}
               aria-label={`${a} accent`}
               aria-pressed={a === theme.accent}
