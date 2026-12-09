@@ -39,7 +39,17 @@
   font-size: 12.5px;
   white-space: nowrap;
 }
-.titlebar-right { display: flex; justify-content: flex-end; }
+.titlebar-right { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+.icon-btn { min-height: 30px; padding: 0 10px; background: transparent; border-color: var(--border); color: var(--text); font-size: 13px; }
+.icon-btn:hover { background: var(--panel); }
+
+/* Accent swatches in the status bar */
+.swatches { display: flex; align-items: center; gap: 6px; }
+.swatch { width: 14px; height: 14px; min-height: 0; padding: 0; border: 2px solid rgba(0, 0, 0, 0.35); border-radius: 50%; }
+.swatch-blue, .swatch-blue:hover { background: #4c8dff; }
+.swatch-purple, .swatch-purple:hover { background: #a371f7; }
+.swatch-teal, .swatch-teal:hover { background: #2bb5a6; }
+.swatch.active { border-color: #0d1117; box-shadow: 0 0 0 1px #fff; }
 
 /* Activity Bar */
 .activitybar {
