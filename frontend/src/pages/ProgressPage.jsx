@@ -2,6 +2,7 @@
 import { Link } from 'react-router-dom';
 import { useApi } from '../hooks/useApi.js';
 import Alert from '../components/Alert.jsx';
+import Loading from '../components/Loading.jsx';
 
 const STATUSES = ['New', 'Learning', 'Mastered'];
 
@@ -27,7 +28,7 @@ function StatusCounts({ counts }) {
 export default function ProgressPage() {
   const { data, loading, error, reload } = useApi('/api/progress');
 
-  if (loading) return <p className='loading'>Loading your progress...</p>;
+  if (loading) return <Loading message='Loading your progress...' />;
   if (error) {
     return (
       <div className='progress-page'>

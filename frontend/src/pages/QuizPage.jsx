@@ -4,6 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import { apiFetch } from "../services/api.js";
 import { useApi } from "../hooks/useApi.js";
 import Alert from "../components/Alert.jsx";
+import Loading from "../components/Loading.jsx";
 
 export default function QuizPage() {
   const { moduleId } = useParams();
@@ -20,7 +21,7 @@ export default function QuizPage() {
   const [sending, setSending] = useState(false);
   const [answerError, setAnswerError] = useState("");
 
-  if (loading) return <p className="loading">Loading quiz...</p>;
+  if (loading) return <Loading message='Loading quiz...' />;
   if (error) {
     return (
       <div className="quiz-page">

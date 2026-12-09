@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth.js";
 import { useApi } from "../hooks/useApi.js";
 import Alert from "../components/Alert.jsx";
+import Loading from "../components/Loading.jsx";
 import Logo from "../components/Logo.jsx";
 import StatTile from "../components/StatTile.jsx";
 
@@ -69,7 +70,7 @@ export default function DashboardPage() {
       </div>
 
       <section className="dashboard-modules">
-        {loading && <p className="loading">Loading your modules...</p>}
+        {loading && <Loading message='Loading your modules...' />}
 
         {error && (
           <div>

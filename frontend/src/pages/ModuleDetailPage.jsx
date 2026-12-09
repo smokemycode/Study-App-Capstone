@@ -8,6 +8,7 @@ import Alert from '../components/Alert.jsx';
 import QuestionForm from '../components/QuestionForm.jsx';
 import QuestionItem from '../components/QuestionItem.jsx';
 import StudyGuidePanel from '../components/StudyGuidePanel.jsx';
+import Loading from '../components/Loading.jsx';
 
 export default function ModuleDetailPage() {
   const { moduleId } = useParams();
@@ -84,7 +85,7 @@ export default function ModuleDetailPage() {
     }
   }
 
-  if (loading) return <p className='loading'>Opening module...</p>;
+  if (loading) return <Loading message='Opening module...' />;
 
   if (error) {
     return (
@@ -183,7 +184,7 @@ export default function ModuleDetailPage() {
           )}
 
           {questionsReq.loading && (
-            <p className='loading'>Loading questions...</p>
+            <Loading message='Loading questions...' />
           )}
           {questionsReq.error && (
             <div>
