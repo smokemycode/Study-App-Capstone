@@ -5,9 +5,10 @@ import { useForm } from "../hooks/useForm.js";
 import TextField from "../components/TextField.jsx";
 import Alert from "../components/Alert.jsx";
 import Logo from "../components/Logo.jsx";
+import { GoogleLogin } from "@react-oauth/google";
 
 export default function WelcomePage() {
-  const { user, login } = useAuth();
+  const { user, login, GoogleLogin } = useAuth();
   const navigate = useNavigate();
   const { values, handleChange } = useForm({
     email: "",
@@ -30,6 +31,16 @@ export default function WelcomePage() {
       setError(err.message);
     } finally {
       setSubmitting(false);
+    }
+  }
+
+  async function handleGoogle(credentialResponse) {
+    setError('');
+    try {
+      await googleLogin(credentialResponse.credential, values.remember);
+      navigate('/dashboard');
+    } catch (err) {
+      setError(err.message);
     }
   }
 
@@ -69,6 +80,16 @@ export default function WelcomePage() {
           {submitting ? "Signing in..." : "Sign in"}
         </button>
       </form>
+      <p className='auth-divider'>or</p>
+      <div className='google-btn'>
+        <GoogleLogin
+          onSuccess={handleGoogle}
+          onError={() => setError('Google sign-in failed. Try again.')}
+          theme='filled_black'
+          shape='pill'
+          text='signin_with'
+        />
+      </div>
       <p>
         New here? <Link to="/register">Create an account</Link>
       </p>

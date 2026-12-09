@@ -102,4 +102,6 @@ textarea.field-input { padding: 10px 12px; min-height: 120px; resize: vertical; 
   background: var(--panel);
 }
 .auth-form button { width: 100%; margin-top: 16px; }
+.auth-divider { text-align: center; color: var(--muted); margin: 16px 0 8px; }
+.google-btn { display: flex; justify-content: center; }
 

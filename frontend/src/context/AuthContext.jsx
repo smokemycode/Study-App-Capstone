@@ -36,13 +36,22 @@ export function AuthProvider({ children }) {
     setUser(data.user);
   }
 
+  async function googleLogin(credential, remember =true) {
+    const data = await apiFetch('/api/auth/google', {
+      method: 'POST',
+      body: { credential },
+    });
+    saveToken(data.token, remember);
+    setUser(data.user);
+  }
+
   function logout() {
     clearToken();
     setUser(null);
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, googleLogin, logout }}>
       {children}
     </AuthContext.Provider>
   );
