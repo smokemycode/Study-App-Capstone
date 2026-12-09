@@ -4,6 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import { apiFetch } from "../services/api.js";
 import { useApi } from "../hooks/useApi.js";
 import Alert from "../components/Alert.jsx";
+import EmptyState from "../components/EmptyState.jsx";
 import Loading from "../components/Loading.jsx";
 
 export default function QuizPage() {
@@ -21,7 +22,7 @@ export default function QuizPage() {
   const [sending, setSending] = useState(false);
   const [answerError, setAnswerError] = useState("");
 
-  if (loading) return <Loading message='Loading quiz...' />;
+  if (loading) return <Loading message="Loading quiz..." />;
   if (error) {
     return (
       <div className="quiz-page">
@@ -33,15 +34,26 @@ export default function QuizPage() {
     );
   }
 
-  const backLink = <Link className='back-link' to={`/modules/${moduleId}`}>‹ Back to module</Link>;
+  const backLink = (
+    <Link className="back-link" to={`/modules/${moduleId}`}>
+      ‹ Back to module
+    </Link>
+  );
 
   if (questions.length === 0) {
     return (
       <div className="quiz-page">
         {backLink}
-        <p className="empty">
+        <EmptyState
+          icon="🧠"
+          title="No questions to quiz"
+          action={
+            <Link to={`/modules/${moduleId}`} className="button-link">
+              Add questions
+            </Link>
+          }>
           This module has no questions yet. Add some first.
-        </p>
+        </EmptyState>
       </div>
     );
   }

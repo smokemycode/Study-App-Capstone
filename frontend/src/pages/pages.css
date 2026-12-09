@@ -45,6 +45,7 @@
 
 .add-module,
 .start-quiz,
+.button-link,
 .progress-link {
   display: inline-flex;
   align-items: center;
@@ -57,7 +58,8 @@
   font-weight: 500;
 }
 .add-module:hover,
-.start-quiz:hover { background: var(--accent-hover); color: #0d1117; }
+.start-quiz:hover,
+.button-link:hover { background: var(--accent-hover); color: #0d1117; }
 .progress-link { background: transparent; color: var(--text); border-color: var(--border); }
 .progress-link:hover { background: var(--panel); color: var(--text); }
 

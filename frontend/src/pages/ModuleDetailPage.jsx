@@ -8,6 +8,7 @@ import Alert from '../components/Alert.jsx';
 import QuestionForm from '../components/QuestionForm.jsx';
 import QuestionItem from '../components/QuestionItem.jsx';
 import StudyGuidePanel from '../components/StudyGuidePanel.jsx';
+import EmptyState from '../components/EmptyState.jsx';
 import Loading from '../components/Loading.jsx';
 
 export default function ModuleDetailPage() {
@@ -198,9 +199,9 @@ export default function ModuleDetailPage() {
             !questionsReq.error &&
             questions.length === 0 &&
             !adding && (
-              <p className='empty'>
-                No questions yet. Add one to start practicing.
-              </p>
+              <EmptyState icon='✏️' title='No questions yet'>
+                Click Add question above, or make an AI study guide to get about 10 at once.
+              </EmptyState>
             )}
 
           <ol className='question-list'>
