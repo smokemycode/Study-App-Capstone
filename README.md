@@ -28,7 +28,9 @@ MongoDB Atlas, Express 5, React with Vite, Node.js. Auth uses JWT tokens and bcr
    CLIENT_URL=http://localhost:5173
    GEMINI_API_KEY=your Gemini API key (optional, only for AI study guides)
    GEMINI_MODEL=gemini-4-hydrogen
+   GOOGLE_CLIENT_ID=your Google OAuth Client ID (optional, for Sign in with Google)
    ```
+   For Sign in with Google, also create `frontend/.env` with `VITE_GOOGLE_CLIENT_ID=` set to the same Client ID
 3. Start the API: `cd backend && npm run dev`
 4. Start the app in a second terminal: `cd frontend && npm run dev`
 
@@ -54,6 +56,7 @@ All routes start with `/api`. 🔒 means you must send `Authorization: Bearer <t
 | --- | --- | --- |
 | POST | /api/auth/register | Create an account. Body: `name`, `email`, `password` (8+ characters). Returns a token and the user. |
 | POST | /api/auth/login | Sign in. Body: `email`, `password`. Returns a token and the user. |
+| POST | /api/auth/google | Sign in or sign up with Google. Body: `credential` (the Google ID token). Returns a token and the user. |
 | GET 🔒 | /api/auth/me | The signed-in user. |
 
 ### Modules (you only ever see your own)
