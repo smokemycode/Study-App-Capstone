@@ -104,4 +104,5 @@ textarea.field-input { padding: 10px 12px; min-height: 120px; resize: vertical; 
 .auth-form button { width: 100%; margin-top: 16px; }
 .auth-divider { text-align: center; color: var(--muted); margin: 16px 0 8px; }
 .google-btn { display: flex; justify-content: center; }
-
+.google-btn iframe { color-scheme: light; } /* removes the white box */
+.auth-switch { text-align: center; }

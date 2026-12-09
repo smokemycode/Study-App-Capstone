@@ -8,7 +8,7 @@ import Logo from "../components/Logo.jsx";
 import { GoogleLogin } from "@react-oauth/google";
 
 export default function WelcomePage() {
-  const { user, login, GoogleLogin } = useAuth();
+  const { user, login, googleLogin } = useAuth();
   const navigate = useNavigate();
   const { values, handleChange } = useForm({
     email: "",
@@ -85,12 +85,14 @@ export default function WelcomePage() {
         <GoogleLogin
           onSuccess={handleGoogle}
           onError={() => setError('Google sign-in failed. Try again.')}
-          theme='filled_black'
-          shape='pill'
+          theme='filled_blue'
+          shape='rectangular'
+          size='large'
+          width='250'
           text='signin_with'
         />
       </div>
-      <p>
+      <p className='auth-switch'>
         New here? <Link to="/register">Create an account</Link>
       </p>
     </div>
